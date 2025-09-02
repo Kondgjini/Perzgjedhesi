@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Perzgjedhesi - Futboll Fantastik</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fantasy: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            50: '#fdf4ff',
+                            100: '#fae8ff',
+                            200: '#f5d0fe',
+                            300: '#f0abfc',
+                            400: '#e879f9',
+                            500: '#d946ef',
+                            600: '#c026d3',
+                            700: '#a21caf',
+                            800: '#86198f',
+                            900: '#701a75',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Poppins', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @layer base {
+            html {
+                scroll-behavior: smooth;
+            }
+            
+            body {
+                font-family: 'Inter', system-ui, sans-serif;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                font-family: 'Poppins', system-ui, sans-serif;
+            }
+        }
+        
+        @layer components {
+            .btn-primary {
+                @apply bg-gradient-to-r from-fantasy-500 to-accent-500 hover:from-fantasy-600 hover:to-accent-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-lg;
+            }
+            
+            .btn-secondary {
+                @apply bg-transparent border-2 border-white text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 hover:bg-white hover:text-fantasy-700 transform hover:scale-105;
+            }
+            
+            .card-hover {
+                @apply transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-xl;
+            }
+            
+            .gradient-bg {
+                @apply bg-gradient-to-br from-slate-900 via-fantasy-900 to-slate-900;
+            }
+            
+            .glass-effect {
+                @apply bg-white/10 backdrop-blur-md border border-white/20;
+            }
+            
+            .text-gradient {
+                @apply bg-gradient-to-r from-fantasy-400 to-accent-400 bg-clip-text text-transparent;
+            }
+        }
+        
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            
+            .text-shadow-lg {
+                text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+            }
+            
+            .animate-spin-slow {
+                animation: spin 8s linear infinite;
+            }
+            
+            .animate-ping {
+                animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="fixed inset-0 bg-gradient-to-br from-slate-900 via-fantasy-900 to-slate-900">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Floating Elements -->
+  <div class="fixed inset-0 pointer-events-none">
+    <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-r from-fantasy-400/20 to-accent-400/20 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute top-40 right-20 w-24 h-24 bg-gradient-to-r from-accent-400/20 to-fantasy-400/20 rounded-full blur-2xl animate-pulse delay-1000"></div>
+    <div class="absolute bottom-40 left-20 w-40 h-40 bg-gradient-to-r from-fantasy-500/10 to-accent-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
+    <div class="absolute bottom-20 right-10 w-28 h-28 bg-gradient-to-r from-accent-500/15 to-fantasy-500/15 rounded-full blur-2xl animate-pulse delay-1500"></div>
+  </div>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                                    <div class="flex-shrink-0 relative">
+                  <div class="absolute inset-0 bg-gradient-to-r from-fantasy-400 to-accent-400 rounded-full blur-xl opacity-50"></div>
+                  <h1 class="text-3xl font-bold text-white flex items-center relative z-10">
+                    <span class="text-5xl mr-3 animate-bounce">⚽</span>
+                    <span class="text-gradient bg-gradient-to-r from-fantasy-400 via-white to-accent-400 bg-clip-text text-transparent">Perzgjedhesi</span>
+                  </h1>
+                </div>
+                </div>
+                
+                <!-- Language Switcher -->
+                <div class="hidden md:flex items-center space-x-4 mr-8">
+                    <button id="sq-btn" class="px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white">
+                        Shqip
+                    </button>
+                    <button id="en-btn" class="px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white">
+                        English
+                    </button>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Kryefaqja</a>
+                        <a href="#leagues" class="nav-link text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Ligat</a>
+                        <a href="#players" class="nav-link text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Lojtarët</a>
+                        <a href="#stats" class="nav-link text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Statistikat</a>
+                        <a href="#about" class="nav-link text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200">Rreth Nesh</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-white hover:text-gray-300 focus:outline-none focus:text-white">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black/30 backdrop-blur-md">
+                <!-- Mobile Language Switcher -->
+                <div class="flex space-x-2 mb-4 px-3">
+                    <button id="sq-btn-mobile" class="px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white">
+                        Shqip
+                    </button>
+                    <button id="en-btn-mobile" class="px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white">
+                        English
+                    </button>
+                </div>
+                <a href="#home" class="nav-link text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Kryefaqja</a>
+                <a href="#leagues" class="nav-link text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Ligat</a>
+                <a href="#players" class="nav-link text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Lojtarët</a>
+                <a href="#stats" class="nav-link text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Statistikat</a>
+                <a href="#about" class="nav-link text-white/80 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Rreth Nesh</a>
+            </div>
+        </div>
+    </nav>
+
+        <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+                                <div class="space-y-10">
+                  <div class="space-y-6">
+                    <h1 class="text-6xl md:text-7xl lg:text-8xl font-black text-white leading-tight">
+                      <span class="welcome-text">Mirë se vini në</span>{' '}
+                      <span class="text-gradient bg-gradient-to-r from-fantasy-400 via-white to-accent-400 bg-clip-text text-transparent animate-pulse">Perzgjedhesi</span>
+                    </h1>
+                    <p class="text-2xl text-white/90 leading-relaxed max-w-2xl font-light hero-subtitle">
+                      Eksperienca përfundimtare e futbollit fantastik për Superligën Shqiptare! Zgjedhni formacionin tuaj, ndërtoni ekipin tuaj të ëndrrave dhe konkurroni për lavdi!
+                    </p>
+                  </div>
+                  <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="lineup-picker.html" class="group relative px-8 py-4 bg-gradient-to-r from-fantasy-500 to-accent-500 text-white font-bold text-lg rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-fantasy-500/25 overflow-hidden inline-block">
+                      <span class="relative z-10 join-league-text">Zgjedhni Formacionin</span>
+                      <div class="absolute inset-0 bg-gradient-to-r from-accent-500 to-fantasy-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </a>
+                    <button class="px-8 py-4 bg-transparent border-2 border-white/30 text-white font-semibold text-lg rounded-full transition-all duration-300 hover:bg-white hover:text-fantasy-700 hover:border-white transform hover:scale-105 backdrop-blur-sm">
+                      <span class="learn-more-text">Mësoni Më Shumë</span>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="relative">
+                  <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-fantasy-400/20 to-accent-400/20 rounded-full blur-3xl animate-pulse"></div>
+                    <div class="glass-effect rounded-3xl p-10 text-center animate-float relative z-10 border border-white/20 shadow-2xl">
+                      <div class="text-9xl mb-6 animate-bounce">🏆</div>
+                      <h2 class="text-4xl font-bold text-white mb-6 drop-shadow-lg fantasy-champions-text">Kampionët Fantastikë</h2>
+                      <p class="text-white/80 text-xl font-light leading-relaxed hero-description">
+                        Eksperiencioni emocionin e menaxhimit të ekipit tuaj të Superligës Shqiptare
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <!-- Enhanced Floating Elements -->
+                  <div class="absolute -top-6 -right-6 text-5xl animate-bounce-slow filter drop-shadow-lg">⚽</div>
+                  <div class="absolute -bottom-6 -left-6 text-4xl animate-pulse-slow filter drop-shadow-lg">🎯</div>
+                  <div class="absolute top-1/2 -right-12 text-3xl animate-spin-slow filter drop-shadow-lg">⭐</div>
+                  <div class="absolute top-1/3 -left-8 text-2xl animate-ping filter drop-shadow-lg">🔥</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                    <span class="why-choose-text">Pse të Zgjidhni</span> <span class="text-gradient">Perzgjedhesi</span>?
+                </h2>
+                <p class="text-xl text-white/70 max-w-3xl mx-auto features-subtitle">
+                    Zbuloni veçoritë që na bëjnë platformën më të mirë të futbollit fantastik
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="glass-effect rounded-2xl p-8 card-hover">
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🎯</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 smart-drafting-text">Draft i Mençur</h3>
+                        <p class="text-white/70 leading-relaxed smart-drafting-desc">
+                            Algoritme të avancuara dhe statistika në kohë reale për t'ju ndihmuar të merrni vendimet më të mira të draftit dhe të ndërtoni një ekip fitues.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="glass-effect rounded-2xl p-8 card-hover">
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📊</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 live-stats-text">Statistika në Kohë Reale</h3>
+                        <p class="text-white/70 leading-relaxed live-stats-desc">
+                            Të dhëna në kohë reale të performancës së lojtarëve, përditësime të dëmtimeve dhe analiza ekspert për t'ju mbajtur përpara konkurrencës.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="glass-effect rounded-2xl p-8 card-hover">
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏅</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 competitive-leagues-text">Liga Konkurruese</h3>
+                        <p class="text-white/70 leading-relaxed competitive-leagues-desc">
+                            Bashkohuni me liga publike ose krijoni ato private me miqtë. Sisteme të shumëfishta pikëzimi dhe formate ligash të disponueshme.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 platform-stats-text">
+                    Statistikat e Platformës
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-fantasy-500 to-accent-500 rounded-2xl p-8 text-center card-hover">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2">50K+</h3>
+                    <p class="text-white/90 text-lg active-users-text">Përdorues Aktivë</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-accent-500 to-fantasy-500 rounded-2xl p-8 text-center card-hover">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2">1,200+</h3>
+                    <p class="text-white/90 text-lg active-leagues-text">Liga Aktive</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-fantasy-600 to-accent-600 rounded-2xl p-8 text-center card-hover">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2">$250K</h3>
+                    <p class="text-white/90 text-lg prize-pool-text">Fondi i Çmimeve</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-accent-600 to-fantasy-600 rounded-2xl p-8 text-center card-hover">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2">99.9%</h3>
+                    <p class="text-white/90 text-lg uptime-text">Koha e Punës</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Teams Section -->
+    <section id="teams" class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 top-teams-text">
+                    Ekipet Më të Mirë
+                </h2>
+                <p class="text-xl text-white/70 max-w-3xl mx-auto teams-subtitle">
+                    Shihni kush po dominon tabelat e renditjes këtë sezon
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/95 rounded-2xl p-8 card-hover border-l-4 border-fantasy-500">
+                    <h4 class="text-2xl font-bold text-fantasy-700 mb-4">🏆 Kampionët e Bashkuar</h4>
+                    <div class="space-y-2 text-gray-700">
+                        <p><span class="font-semibold league-text">Liga:</span> <span class="premier-division-text">Divizioni i Parë</span></p>
+                        <p><span class="font-semibold record-text">Rekordi:</span> 12-2-1</p>
+                        <p><span class="font-semibold points-text">Pikat:</span> 1,847</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/95 rounded-2xl p-8 card-hover border-l-4 border-accent-500">
+                    <h4 class="text-2xl font-bold text-accent-700 mb-4">⚡ Goditjet e Rrufesë</h4>
+                    <div class="space-y-2 text-gray-700">
+                        <p><span class="font-semibold league-text">Liga:</span> <span class="elite-league-text">Liga e Elitës</span></p>
+                        <p><span class="font-semibold record-text">Rekordi:</span> 11-3-1</p>
+                        <p><span class="font-semibold points-text">Pikat:</span> 1,823</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white/95 rounded-2xl p-8 card-hover border-l-4 border-fantasy-600">
+                    <h4 class="text-2xl font-bold text-fantasy-700 mb-4">🦁 Luanët e Artë</h4>
+                    <div class="space-y-2 text-gray-700">
+                        <p><span class="font-semibold league-text">Liga:</span> <span class="champions-league-text">Liga e Kampionëve</span></p>
+                        <p><span class="font-semibold record-text">Rekordi:</span> 10-4-1</p>
+                        <p><span class="font-semibold points-text">Pikat:</span> 1,798</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="glass-effect rounded-3xl p-12 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 ready-to-start-text">
+                    Gati për të Filluar Udhëtimin tuaj Fantastik?
+                </h2>
+                <p class="text-xl text-white/70 mb-8 max-w-3xl mx-auto cta-subtitle">
+                    Bashkohuni me mijëra lojtarë që konkurrojnë për lavdi dhe çmime
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn-primary">
+                        <span class="create-account-text">Krijo Llogari</span>
+                    </button>
+                    <button class="btn-secondary">
+                        <span class="browse-leagues-text">Shfleto Ligat</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/40 backdrop-blur-md border-t border-white/10 mt-20">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h5 class="text-2xl font-bold text-white mb-4 flex items-center">
+                        <span class="text-3xl mr-2">⚽</span>
+                        <span class="text-gradient">Perzgjedhesi</span>
+                    </h5>
+                    <p class="text-white/70 text-lg max-w-md footer-description">
+                        Platforma përfundimtare e futbollit fantastik për tifozët e pasionuar.
+                    </p>
+                </div>
+                
+                <div>
+                    <h6 class="text-lg font-bold text-white mb-4 quick-links-text">Lidhje të Shpejta</h6>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="nav-link text-white/70 hover:text-white transition-colors duration-200">Kryefaqja</a></li>
+                        <li><a href="#leagues" class="nav-link text-white/70 hover:text-white transition-colors duration-200">Ligat</a></li>
+                        <li><a href="#players" class="nav-link text-white/70 hover:text-white transition-colors duration-200">Lojtarët</a></li>
+                        <li><a href="#help" class="nav-link text-white/70 hover:text-white transition-colors duration-200">Ndihmë</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6 class="text-lg font-bold text-white mb-4 contact-text">Kontakti</h6>
+                    <ul class="space-y-2 text-white/70">
+                        <li>support@perzgjedhesi.com</li>
+                        <li>+1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="border-white/10 my-8" />
+            
+            <div class="text-center">
+                <p class="text-white/70 copyright-text">
+                    © 2024 Perzgjedhesi. Të gjitha të drejtat e rezervuara.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Language translations
+        const translations = {
+            sq: {
+                // Navigation
+                home: 'Kryefaqja',
+                leagues: 'Ligat',
+                players: 'Lojtarët',
+                stats: 'Statistikat',
+                about: 'Rreth Nesh',
+                
+                // Hero Section
+                welcome: 'Mirë se vini në',
+                heroSubtitle: 'Eksperienca përfundimtare e futbollit fantastik ku strategjia takohet me pasionin. Ndërtoni ekipin tuaj të ëndrrave, konkurroni me miqtë dhe dominoni ligën!',
+                joinLeague: 'Bashkohuni me Ligën',
+                learnMore: 'Mësoni Më Shumë',
+                fantasyChampions: 'Kampionët Fantastikë',
+                heroDescription: 'Eksperiencioni emocionin e menaxhimit të ekipit tuaj të futbollit',
+                
+                // Features Section
+                whyChoose: 'Pse të Zgjidhni',
+                featuresSubtitle: 'Zbuloni veçoritë që na bëjnë platformën më të mirë të futbollit fantastik',
+                smartDrafting: 'Draft i Mençur',
+                smartDraftingDesc: 'Algoritme të avancuara dhe statistika në kohë reale për t\'ju ndihmuar të merrni vendimet më të mira të draftit dhe të ndërtoni një ekip fitues.',
+                liveStatistics: 'Statistika në Kohë Reale',
+                liveStatisticsDesc: 'Të dhëna në kohë reale të performancës së lojtarëve, përditësime të dëmtimeve dhe analiza ekspert për t\'ju mbajtur përpara konkurrencës.',
+                competitiveLeagues: 'Liga Konkurruese',
+                competitiveLeaguesDesc: 'Bashkohuni me liga publike ose krijoni ato private me miqtë. Sisteme të shumëfishta pikëzimi dhe formate ligash të disponueshme.',
+                
+                // Stats Section
+                platformStats: 'Statistikat e Platformës',
+                activeUsers: 'Përdorues Aktivë',
+                activeLeagues: 'Liga Aktive',
+                prizePool: 'Fondi i Çmimeve',
+                uptime: 'Koha e Punës',
+                
+                // Teams Section
+                topTeams: 'Ekipet Më të Mirë',
+                teamsSubtitle: 'Shihni kush po dominon tabelat e renditjes këtë sezon',
+                championsUnited: '🏆 Kampionët e Bashkuar',
+                lightningStrikes: '⚡ Goditjet e Rrufesë',
+                goldenLions: '🦁 Luanët e Artë',
+                premierDivision: 'Divizioni i Parë',
+                eliteLeague: 'Liga e Elitës',
+                championsLeague: 'Liga e Kampionëve',
+                league: 'Liga',
+                record: 'Rekordi',
+                points: 'Pikat',
+                
+                // Call to Action
+                readyToStart: 'Gati për të Filluar Udhëtimin tuaj Fantastik?',
+                ctaSubtitle: 'Bashkohuni me mijëra lojtarë që konkurrojnë për lavdi dhe çmime',
+                createAccount: 'Krijo Llogari',
+                browseLeagues: 'Shfleto Ligat',
+                
+                // Footer
+                footerDescription: 'Platforma përfundimtare e futbollit fantastik për tifozët e pasionuar.',
+                quickLinks: 'Lidhje të Shpejta',
+                help: 'Ndihmë',
+                contact: 'Kontakti',
+                copyright: '© 2024 Perzgjedhesi. Të gjitha të drejtat e rezervuara.'
+            },
+            en: {
+                // Navigation
+                home: 'Home',
+                leagues: 'Leagues',
+                players: 'Players',
+                stats: 'Stats',
+                about: 'About',
+                
+                // Hero Section
+                welcome: 'Welcome to',
+                heroSubtitle: 'The ultimate fantasy football experience where strategy meets passion. Build your dream team, compete with friends, and dominate the league!',
+                joinLeague: 'Join League',
+                learnMore: 'Learn More',
+                fantasyChampions: 'Fantasy Champions',
+                heroDescription: 'Experience the thrill of managing your own football team',
+                
+                // Features Section
+                whyChoose: 'Why Choose',
+                featuresSubtitle: 'Discover the features that make us the best fantasy football platform',
+                smartDrafting: 'Smart Drafting',
+                smartDraftingDesc: 'Advanced algorithms and real-time statistics to help you make the best draft decisions and build a winning team.',
+                liveStatistics: 'Live Statistics',
+                liveStatisticsDesc: 'Real-time player performance data, injury updates, and expert analysis to keep you ahead of the competition.',
+                competitiveLeagues: 'Competitive Leagues',
+                competitiveLeaguesDesc: 'Join public leagues or create private ones with friends. Multiple scoring systems and league formats available.',
+                
+                // Stats Section
+                platformStats: 'Platform Statistics',
+                activeUsers: 'Active Users',
+                activeLeagues: 'Active Leagues',
+                prizePool: 'Prize Pool',
+                uptime: 'Uptime',
+                
+                // Teams Section
+                topTeams: 'Top Performing Teams',
+                teamsSubtitle: 'See who\'s dominating the leaderboards this season',
+                championsUnited: '🏆 Champions United',
+                lightningStrikes: '⚡ Lightning Strikes',
+                goldenLions: '🦁 Golden Lions',
+                premierDivision: 'Premier Division',
+                eliteLeague: 'Elite League',
+                championsLeague: 'Champions League',
+                league: 'League',
+                record: 'Record',
+                points: 'Points',
+                
+                // Call to Action
+                readyToStart: 'Ready to Start Your Fantasy Journey?',
+                ctaSubtitle: 'Join thousands of players competing for glory and prizes',
+                createAccount: 'Create Account',
+                browseLeagues: 'Browse Leagues',
+                
+                // Footer
+                footerDescription: 'The ultimate fantasy football platform for passionate fans.',
+                quickLinks: 'Quick Links',
+                help: 'Help',
+                contact: 'Contact',
+                copyright: '© 2024 Perzgjedhesi. All rights reserved.'
+            }
+        };
+
+        let currentLanguage = 'sq'; // Albanian as default
+
+        // Function to update language
+        function updateLanguage(lang) {
+            currentLanguage = lang;
+            const t = translations[lang];
+            
+            // Update navigation links
+            document.querySelectorAll('.nav-link').forEach((link, index) => {
+                const keys = ['home', 'leagues', 'players', 'stats', 'about'];
+                if (keys[index] !== undefined) {
+                    link.textContent = t[keys[index]];
+                }
+            });
+            
+            // Update hero section
+            document.querySelector('.welcome-text').textContent = t.welcome;
+            document.querySelector('.hero-subtitle').textContent = t.heroSubtitle;
+            document.querySelector('.join-league-text').textContent = t.joinLeague;
+            document.querySelector('.learn-more-text').textContent = t.learnMore;
+            document.querySelector('.fantasy-champions-text').textContent = t.fantasyChampions;
+            document.querySelector('.hero-description').textContent = t.heroDescription;
+            
+            // Update features section
+            document.querySelector('.why-choose-text').textContent = t.whyChoose;
+            document.querySelector('.features-subtitle').textContent = t.featuresSubtitle;
+            document.querySelector('.smart-drafting-text').textContent = t.smartDrafting;
+            document.querySelector('.smart-drafting-desc').textContent = t.smartDraftingDesc;
+            document.querySelector('.live-stats-text').textContent = t.liveStatistics;
+            document.querySelector('.live-stats-desc').textContent = t.liveStatisticsDesc;
+            document.querySelector('.competitive-leagues-text').textContent = t.competitiveLeagues;
+            document.querySelector('.competitive-leagues-desc').textContent = t.competitiveLeaguesDesc;
+            
+            // Update stats section
+            document.querySelector('.platform-stats-text').textContent = t.platformStats;
+            document.querySelector('.active-users-text').textContent = t.activeUsers;
+            document.querySelector('.active-leagues-text').textContent = t.activeLeagues;
+            document.querySelector('.prize-pool-text').textContent = t.prizePool;
+            document.querySelector('.uptime-text').textContent = t.uptime;
+            
+            // Update teams section
+            document.querySelector('.top-teams-text').textContent = t.topTeams;
+            document.querySelector('.teams-subtitle').textContent = t.teamsSubtitle;
+            document.querySelector('.premier-division-text').textContent = t.premierDivision;
+            document.querySelector('.elite-league-text').textContent = t.eliteLeague;
+            document.querySelector('.champions-league-text').textContent = t.championsLeague;
+            document.querySelectorAll('.league-text').forEach(el => el.textContent = t.league);
+            document.querySelectorAll('.record-text').forEach(el => el.textContent = t.record);
+            document.querySelectorAll('.points-text').forEach(el => el.textContent = t.points);
+            
+            // Update call to action
+            document.querySelector('.ready-to-start-text').textContent = t.readyToStart;
+            document.querySelector('.cta-subtitle').textContent = t.ctaSubtitle;
+            document.querySelector('.create-account-text').textContent = t.createAccount;
+            document.querySelector('.browse-leagues-text').textContent = t.browseLeagues;
+            
+            // Update footer
+            document.querySelector('.footer-description').textContent = t.footerDescription;
+            document.querySelector('.quick-links-text').textContent = t.quickLinks;
+            document.querySelector('.contact-text').textContent = t.contact;
+            document.querySelector('.copyright-text').textContent = t.copyright;
+            
+            // Update button styles
+            updateButtonStyles();
+        }
+
+        // Function to update button styles
+        function updateButtonStyles() {
+            const sqBtn = document.getElementById('sq-btn');
+            const enBtn = document.getElementById('en-btn');
+            const sqBtnMobile = document.getElementById('sq-btn-mobile');
+            const enBtnMobile = document.getElementById('en-btn-mobile');
+            
+            if (currentLanguage === 'sq') {
+                sqBtn.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white';
+                enBtn.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white';
+                sqBtnMobile.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white';
+                enBtnMobile.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white';
+            } else {
+                sqBtn.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white';
+                enBtn.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white';
+                sqBtnMobile.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 text-white/80 hover:text-white';
+                enBtnMobile.className = 'px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 bg-fantasy-500 text-white';
+            }
+        }
+
+        // Language switcher event listeners
+        document.getElementById('sq-btn').addEventListener('click', () => updateLanguage('sq'));
+        document.getElementById('en-btn').addEventListener('click', () => updateLanguage('en'));
+        document.getElementById('sq-btn-mobile').addEventListener('click', () => updateLanguage('sq'));
+        document.getElementById('en-btn-mobile').addEventListener('click', () => updateLanguage('en'));
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Update icon
+            const icon = this.querySelector('svg');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
+            } else {
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('svg');
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
+                    }
+                }
+            });
+        });
+
+        // Add click handlers for buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Mirë se vini në Perzgjedhesi! Kjo veçori po vjen së shpejti.');
+            });
+        });
+
+        // Add hover effects for feature cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Initialize with Albanian language
+        updateLanguage('sq');
+    </script>
+</body>
+</html>
+
